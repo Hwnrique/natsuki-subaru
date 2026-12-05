@@ -1,1 +1,1 @@
-# Natsuki Subaru - beta
+# Natsuki Subaru v1 - Seu motivador profissional
