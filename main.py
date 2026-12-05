@@ -1,7 +1,9 @@
 import os
+import time
+
 from google import genai
 from dotenv import load_dotenv
-from google.genai import types
+from winotify import Notification, audio
 
 load_dotenv()
 
@@ -12,6 +14,11 @@ if not api_key:
     exit()
 
 client = genai.Client(api_key=api_key)
+
+intervalo = 60 * 60
+
+projeto = os.path.dirname(os.path.abspath(__file__))
+imagem = os.path.join(projeto, "images", "subaru.jpg")
 
 prompt = """
 Voce é meu assistente motivacional especializado em incentivar meus estudos.
@@ -30,14 +37,36 @@ Gere uma mensagem curta, de no máximo 2 linhas.
 """
 print("\nGerando mensagem motivacional...\n")
 
-response = client.models.generate_content(
-    model="gemini-3.5-flash-lite",
-    contents=prompt,
-    config= types.GenerateContentConfig(
-        response_mime_type= "application/json"
+def gerar_mensagem():
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt,
     )
-)
+    return response.text.strip()
 
-print("=" * 50)
-print(response.text)
-print("=" * 50)
+def notificar(mensagem):
+    notificacao = Notification(
+        app_id="Subaru",
+        title="Motivação do momento",
+        icon=imagem,
+        msg=mensagem,
+        duration="long",
+    )
+    notificacao.set_audio(audio.Default, loop=False)
+    notificacao.show()
+
+def main():
+        print("Rodando...")
+        while True:
+            try:
+                notificar(gerar_mensagem())
+                print("Notificação enviada")
+            except Exception as erro:
+                print(f"Erro: {erro}")
+            time.sleep(intervalo)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nEncerrado")
