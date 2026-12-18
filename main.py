@@ -23,7 +23,7 @@ imagem = os.path.join(projeto, "images", "subaru.jpg")
 prompt = """
 Voce é meu assistente motivacional especializado em incentivar meus estudos.
 
-Crie uma mensagem motivacional curta para me incentivar a continuar
+Crie uma mensagem motivacional curta de no máximo 1 linha para me incentivar a continuar
 estudando.
 
 Seja criativo, positivo e evite frases genericas.
@@ -33,7 +33,6 @@ Quero que se inspire no protagonista do anime "Rezero starting life in another w
 um personagem que nunca desiste não importa o que aconteça.
 Quero que simule como se você fosse ele.
 
-Gere uma mensagem curta, de no máximo 2 linhas.
 """
 print("\nGerando mensagem motivacional...\n")
 
